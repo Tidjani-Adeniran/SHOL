@@ -1,0 +1,5 @@
+{
+  "nav": {"home":"Startseite","about":"Über uns","courses":"Kurse","services":"Services","training":"Lehrkräfteausbildung","outsourcing":"Lehrkräftevermittlung","studentLife":"Studentenleben","contact":"Kontakt","apply":"Jetzt bewerben"},
+  "hero": {"headline":"Sprachen eröffnen neue Möglichkeiten.","copy":"Entdecken Sie acht Sprachen und gewinnen Sie Sicherheit für die Kommunikation über Grenzen hinweg. Lernen Sie in Kasoa, online oder in einem kombinierten Format.","explore":"Unsere Kurse entdecken","apply":"Jetzt bewerben"},
+  "labels": {"whatsapp":"Mit SHOL über WhatsApp chatten","directions":"Route anzeigen","language":"Sprache","menu":"Menü öffnen","close":"Menü schließen","pauseGlobe":"Globus pausieren","playGlobe":"Globus fortsetzen"}
+}

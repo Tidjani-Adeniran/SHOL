@@ -1,0 +1,5 @@
+{
+  "nav": {"home":"Accueil","about":"À propos","courses":"Cours","services":"Services","training":"Formation des enseignants","outsourcing":"Mise à disposition d’enseignants","studentLife":"Vie étudiante","contact":"Contact","apply":"Postuler"},
+  "hero": {"headline":"Les langues ouvrent de nouvelles opportunités.","copy":"Découvrez huit langues et gagnez la confiance nécessaire pour communiquer au-delà des frontières. Apprenez à Kasoa, en ligne ou selon un format combiné.","explore":"Découvrir nos cours","apply":"Postuler"},
+  "labels": {"whatsapp":"Discuter avec SHOL sur WhatsApp","directions":"Obtenir l’itinéraire","language":"Langue","menu":"Ouvrir le menu","close":"Fermer le menu","pauseGlobe":"Mettre le globe en pause","playGlobe":"Relancer le globe"}
+}
