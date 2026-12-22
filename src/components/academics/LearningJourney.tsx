@@ -1,31 +1,80 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import type { Messages } from "@/i18n/messages";
 
-const levels = [
-  {level:"A1",name:"Beginner",copy:"Introductions and simple questions",duration:"2 months scheduled"},
-  {level:"A2",name:"Elementary",copy:"Daily routines and directions",duration:"4 months cumulative"},
-  {level:"B1",name:"Intermediate",copy:"Travel and personal experiences",duration:"6 months cumulative"},
-  {level:"B2",name:"Upper intermediate",copy:"Opinions and explanations",duration:"8 months cumulative"},
-  {level:"C1",name:"Advanced",copy:"Academic and professional communication",duration:"10 months cumulative"},
-  {level:"C2",name:"Proficient",copy:"Complex information and precision",duration:"12 months cumulative"},
-] as const;
+const levelIds = ["a1", "a2", "b1", "b2", "c1", "c2"] as const;
 
-export function LearningJourney({ locale }: { locale: "en"|"fr"|"de" }) {
+export function LearningJourney({
+  locale,
+  messages,
+}: {
+  locale: "en" | "fr" | "de";
+  messages: Messages["home"]["journey"];
+}) {
+  const levels = levelIds.map((id) => messages.levels[id]);
   const [active, setActive] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const item = levels[active];
+
+  const focusTab = (index: number) => {
+    setActive(index);
+    tabRefs.current[index]?.focus();
+  };
+
   return (
     <section className="section journey-section" aria-labelledby="journey-title">
-      <p className="eyebrow">CEFR learning journey</p>
-      <h2 id="journey-title">Choose your level</h2>
-      <div className="journey-tabs" role="tablist" aria-label="CEFR levels">
-        {levels.map((level,index)=><button type="button" role="tab" aria-selected={active===index} key={level.level} onClick={()=>setActive(index)} onKeyDown={(event)=>{if(event.key==="ArrowRight") setActive((index+1)%levels.length); if(event.key==="ArrowLeft") setActive((index-1+levels.length)%levels.length);}}>{level.level}</button>)}
+      <p className="eyebrow">{messages.eyebrow}</p>
+      <h2 id="journey-title">{messages.title}</h2>
+      <div className="journey-tabs" role="tablist" aria-label={messages.tabLabel}>
+        {levels.map((level, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`journey-tab-${levelIds[index]}`}
+            aria-controls="journey-panel"
+            aria-selected={active === index}
+            tabIndex={active === index ? 0 : -1}
+            ref={(element) => { tabRefs.current[index] = element; }}
+            key={level.level}
+            onClick={() => setActive(index)}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowRight") {
+                event.preventDefault();
+                focusTab((index + 1) % levels.length);
+              }
+              if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                focusTab((index - 1 + levels.length) % levels.length);
+              }
+              if (event.key === "Home") {
+                event.preventDefault();
+                focusTab(0);
+              }
+              if (event.key === "End") {
+                event.preventDefault();
+                focusTab(levels.length - 1);
+              }
+            }}
+          >
+            {level.level}
+          </button>
+        ))}
       </div>
-      <div className="journey-panel" role="tabpanel">
-        <strong>{item.level}</strong><div><h3>{item.name}</h3><p>{item.copy}</p><span>{item.duration}</span></div><a href={`/${locale}/admissions/`}>Check admission <ArrowRight size={16}/></a>
+      <div className="journey-panel" id="journey-panel" role="tabpanel" aria-labelledby={`journey-tab-${levelIds[active]}`} tabIndex={0}>
+        <strong>{item.level}</strong>
+        <div>
+          <h3>{item.name}</h3>
+          <p>{item.copy}</p>
+          <span>{item.duration}</span>
+        </div>
+        <a href={`/${locale}/admissions/`}>
+          {messages.admissions}
+          <ArrowRight size={16} aria-hidden="true" />
+        </a>
       </div>
-      <p className="journey-note">Scheduled durations are not guarantees of proficiency. Placement and availability are confirmed by admissions.</p>
+      <p className="journey-note">{messages.note}</p>
     </section>
   );
 }

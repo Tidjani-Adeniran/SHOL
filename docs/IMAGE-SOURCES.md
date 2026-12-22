@@ -1,0 +1,18 @@
+# Image Sources and Usage
+
+The local WebP files listed below are illustrative stock photography, not photographs of SHOL learners, staff, or facilities. The course-card assignments are visual only and do not imply that a person in a photograph belongs to a particular language community.
+
+At download time, each source page identified the image as free to use under the Unsplash License. Unsplash's published license permits commercial and non-commercial use without required permission or attribution; attribution is appreciated. Keep the source link with the asset, re-check the live license before reuse, and do not imply endorsement by a photographer or depicted person. Do not resell an image as a standalone asset. This record is not a substitute for checking model, property, or trademark rights for a specific use.
+
+| Local file | Intended placement | Source image and creator |
+| --- | --- | --- |
+| `public/images/languages/cafe-language-conversation.webp` | English course card; conversation-focused editorial use; Student Life hero; About hero | [A group of friends at a coffee shop](https://unsplash.com/photos/a-group-of-friends-at-a-coffee-shop--uHVRvDr7pg) — Brooke Cagle |
+| `public/images/languages/peer-study-at-table.webp` | French course card; welcome and student-life sections; About identity | [Two people reading books and writing in a notebook at a wooden picnic table](https://unsplash.com/photos/people-reading-and-writing-at-table-omeaHbEFlN4) — creator credited on the source page |
+| `public/images/languages/collaborative-learning.webp` | German course card; collaborative learning; Student Life cultures; About teaching philosophy; Teacher Outsourcing context image | [Two women are collaborating at a table](https://unsplash.com/photos/two-women-are-collaborating-at-a-table-AdhzEYZG2nw) — Vitaly Gariev |
+| `public/images/languages/digital-study-group.webp` | Spanish course card; group and online learning; Student Life beyond-the-classroom; About language education service | [Three men laughing while looking at a laptop indoors](https://unsplash.com/photos/three-men-laughing-while-looking-in-the-laptop-inside-room-XkKCui44iM0) — Priscilla Du Preez |
+| `public/images/languages/cafe-learning-conversation.webp` | Dutch course card; global opportunities; Student Life cultures | [Four women chatting at a cafe table](https://unsplash.com/photos/four-women-chatting-at-cafe-table-IjkIOe-2fF4) — LinkedIn Sales Solutions |
+| `public/images/languages/team-learning-table.webp` | Italian course card; Teacher Training institutional section; Student Life call to action; About teacher-outsourcing service | [People sitting at a table holding pens](https://unsplash.com/photos/people-sitting-on-chair-in-front-of-table-while-holding-pens-during-daytime-KdeqA3aTnBY) — Dylan Gillis |
+| `public/images/culture/ghana-digital-learning.webp` | Arabic course card; learning-formats section; Student Life learning environment; About story | [Student using a laptop at KNUST in Kumasi, Ghana](https://unsplash.com/photos/man-in-gray-crew-neck-t-shirt-using-laptop-computer-KUzlAah2dog) — Kojo Kwarteng. The photographed location is not SHOL. |
+| `public/images/services/professional-communication.webp` | Japanese course card; Teacher Training hero and professional-services sections; Teacher Outsourcing hero; About teacher-training service | [Adults at a conference table](https://unsplash.com/photos/photography-of-people-inside-room-during-daytime-rg1y72eKw6o) — WOCinTechChat |
+
+Images were downloaded as WebP from the corresponding Unsplash CDN assets at 1200 px wide and quality 80. The source pages remain the authoritative references for image details and current licensing.
