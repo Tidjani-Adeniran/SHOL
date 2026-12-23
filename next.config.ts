@@ -6,4 +6,10 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
 };
 
+console.log("[Hostinger Next config]", {
+  output: nextConfig.output,
+  distDir: nextConfig.distDir ?? ".next",
+  cwd: process.cwd(),
+});
+
 export default nextConfig;
