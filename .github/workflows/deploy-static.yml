@@ -1,0 +1,63 @@
+name: Deploy static site to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shol-static-site-deployment
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and verify static export
+        run: npm run build
+
+      - name: Verify publish files
+        run: |
+          test -f out/index.html
+          test -d out/_next
+          test -d out/en
+          test -d out/fr
+          test -d out/de
+
+      - name: Publish static export
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./out
+          publish_branch: hostinger-deploy
+          keep_files: false
+          enable_jekyll: false
+
+      - name: Verify deployment branch root
+        run: |
+          git fetch --no-tags origin hostinger-deploy
+          git cat-file -e FETCH_HEAD:index.html
+          root_entries="$(git ls-tree --name-only FETCH_HEAD)"
+          for path in _next en fr de; do
+            if ! printf '%s\n' "$root_entries" | grep -Fxq "$path"; then
+              echo "Missing $path at the hostinger-deploy branch root" >&2
+              exit 1
+            fi
+          done
